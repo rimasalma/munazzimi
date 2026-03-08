@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مُنظِّمي — Stage Tesca</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a08;--card:#181611;--card2:#1f1d16;--brd:#272420;--brd2:#312e25;--gold:#c9a84c;--gol:#e8c97a;--god:#7a6428;--gof:rgba(201,168,76,0.06);--txt:#ede6d0;--dim:#7a7060;--sft:#bfb49a;--grn:#5fa878;--blu:#5f9ab1;--ros:#a86060;--prp:#8a60b0;--tel:#5fa8a0;--xp:#e8a020;--r:13px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--brd);position:sticky;top:0;background:rgba(11,10,8,.96);backdrop-filter:blur(14px);z-index:200;}
+.brand{font-family:'Amiri',serif;font-size:1.2rem;color:var(--gold);}
+.brand em{font-style:normal;font-family:'DM Sans',sans-serif;font-size:.7rem;color:var(--dim);margin-left:7px;}
+.xpw{display:flex;align-items:center;gap:10px;}
+.xpn{font-family:'Amiri',serif;font-size:1.3rem;color:var(--xp);line-height:1;white-space:nowrap;}
+.xpn small{font-size:.6rem;color:var(--dim);display:block;text-align:right;}
+.lvchip{background:rgba(232,160,32,.12);border:1px solid rgba(232,160,32,.25);border-radius:20px;padding:4px 11px;font-size:.7rem;color:var(--xp);font-weight:600;white-space:nowrap;}
+.tabs{display:flex;gap:2px;padding:11px 20px 0;border-bottom:1px solid var(--brd);overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:6px 13px 10px;border-radius:7px 7px 0 0;cursor:pointer;font-size:.77rem;color:var(--dim);border:1px solid transparent;border-bottom:none;transition:all .18s;white-space:nowrap;background:none;}
+.tab:hover{color:var(--sft);background:var(--card);}
+.tab.active{color:var(--gold);background:var(--card);border-color:var(--brd);font-weight:500;}
+.main{padding:18px 20px;max-width:920px;margin:0 auto;}
+.page{display:none;}
+.page.active{display:block;animation:fadeUp .28s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
+@keyframes slide{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+.toast{position:fixed;bottom:24px;right:20px;background:rgba(24,22,17,.97);border:1px solid var(--god);border-radius:11px;padding:9px 15px;font-size:.82rem;color:var(--xp);z-index:9999;display:none;animation:pop .2s ease;box-shadow:0 4px 22px rgba(0,0,0,.5);}
+.toast.show{display:block;}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:500;display:none;align-items:center;justify-content:center;padding:18px;}
+.overlay.open{display:flex;}
+.modal{background:var(--card);border:1px solid var(--brd2);border-radius:var(--r);padding:18px;width:100%;max-width:490px;max-height:88vh;overflow-y:auto;}
+.mhd{font-family:'Amiri',serif;font-size:1.2rem;color:var(--txt);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;}
+.mx{background:none;border:none;color:var(--dim);cursor:pointer;font-size:1rem;}
+.mx:hover{color:var(--txt);}
+input,select,textarea{background:var(--card2);border:1px solid var(--brd);border-radius:8px;color:var(--txt);font-family:'DM Sans',sans-serif;font-size:.81rem;padding:7px 10px;width:100%;outline:none;transition:border .15s;}
+input:focus,select:focus,textarea:focus{border-color:var(--god);}
+select option{background:var(--card);}
+textarea{resize:vertical;min-height:70px;line-height:1.55;}
+.fg{margin-bottom:10px;}
+.fl{font-size:.67rem;color:var(--dim);margin-bottom:4px;display:block;text-transform:uppercase;letter-spacing:.05em;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media(max-width:460px){.frow{grid-template-columns:1fr;}}
+.btn{background:var(--gold);color:#0b0a08;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.77rem;padding:8px 16px;border:none;border-radius:8px;cursor:pointer;transition:all .15s;}
+.btn:hover{background:var(--gol);}
+.btng{background:none;border:1px solid var(--brd);color:var(--sft);font-family:'DM Sans',sans-serif;font-size:.77rem;padding:8px 16px;border-radius:8px;cursor:pointer;transition:all .15s;}
+.btng:hover{border-color:var(--god);color:var(--gold);}
+.btnsm{font-size:.7rem;padding:5px 11px;}
+.gap{display:flex;gap:7px;flex-wrap:wrap;}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:var(--r);padding:15px;}
+.cardt{font-size:.7rem;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:11px;}
+.h2{font-family:'Amiri',serif;font-size:1.2rem;color:var(--txt);margin-bottom:11px;}
+.row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--brd);font-size:.82rem;}
+.row:last-child{border-bottom:none;}
+.mt{margin-top:15px;}.mb{margin-bottom:13px;}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:16px;}
+@media(max-width:560px){.sgrid{grid-template-columns:repeat(2,1fr);}}
+.sc{background:var(--card);border:1px solid var(--brd);border-radius:var(--r);padding:12px;text-align:center;}
+.sn{font-family:'Amiri',serif;font-size:1.55rem;color:var(--gold);line-height:1;}
+.sl{font-size:.65rem;color:var(--dim);margin-top:4px;text-transform:uppercase;letter-spacing:.04em;}
+.pb{background:var(--brd);border-radius:4px;height:5px;overflow:hidden;}
+.pbf{height:100%;border-radius:4px;transition:width .5s ease;}
+.pbl{font-size:.66rem;color:var(--dim);margin-top:3px;}
+.toggle{width:31px;height:17px;border-radius:10px;background:var(--brd);cursor:pointer;position:relative;transition:background .2s;flex-shrink:0;}
+.toggle.on{background:var(--gold);}
+.toggle::after{content:'';position:absolute;top:2.5px;left:2.5px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .2s;}
+.toggle.on::after{left:16.5px;}
+.ph{margin-bottom:16px;}
+.ph h1{font-family:'Amiri',serif;font-size:1.6rem;color:var(--txt);}
+.ph p{font-size:.75rem;color:var(--dim);margin-top:3px;}
+.tl{position:relative;}
+.tl::before{content:'';position:absolute;left:58px;top:0;bottom:0;width:1px;background:var(--brd);}
+.tlb{display:flex;margin-bottom:5px;animation:slide .28s ease both;}
+.tlt{width:52px;flex-shrink:0;padding-top:11px;padding-right:8px;text-align:right;font-size:.66rem;color:var(--dim);}
+.tldw{width:13px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding-top:13px;position:relative;z-index:2;}
+.tld{width:9px;height:9px;border-radius:50%;border:2px solid var(--bg);flex-shrink:0;}
+.tli{flex:1;margin-left:9px;background:var(--card);border:1px solid var(--brd);border-radius:var(--r);padding:8px 40px 8px 11px;transition:all .14s;position:relative;overflow:hidden;cursor:pointer;}
+.tli::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+.tli:hover{border-color:var(--god);transform:translateX(2px);}
+.tli.done{opacity:.38;}
+.tli.done .til{text-decoration:line-through;}
+.til{font-size:.82rem;font-weight:500;color:var(--txt);}
+.tis{font-size:.69rem;color:var(--dim);margin-top:2px;}
+.tif{display:flex;align-items:center;gap:5px;margin-top:5px;}
+.bdg{display:inline-block;font-size:.58rem;padding:2px 7px;border-radius:10px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;}
+.xtag{font-size:.58rem;color:var(--xp);background:rgba(232,160,32,.1);border-radius:8px;padding:2px 6px;font-weight:600;}
+.chk{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:1.5px solid var(--brd);background:none;cursor:pointer;color:var(--dim);font-size:.72rem;transition:all .14s;display:flex;align-items:center;justify-content:center;}
+.chk:hover{border-color:var(--grn);color:var(--grn);}
+.tli.done .chk{border-color:var(--grn);color:var(--grn);background:rgba(95,168,120,.1);}
+.tls{font-size:.64rem;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);padding:10px 0 3px 71px;font-weight:600;}
+.cs .tld,.cs .tli::before{background:var(--gold)}.cs .bdg{background:rgba(201,168,76,.14);color:var(--gol);}
+.cq .tld,.cq .tli::before{background:var(--tel)}.cq .bdg{background:rgba(95,168,160,.14);color:var(--tel);}
+.cw .tld,.cw .tli::before{background:var(--blu)}.cw .bdg{background:rgba(95,154,177,.14);color:var(--blu);}
+.cc .tld,.cc .tli::before{background:var(--prp)}.cc .bdg{background:rgba(138,96,176,.14);color:var(--prp);}
+.ch .tld,.ch .tli::before{background:var(--ros)}.ch .bdg{background:rgba(168,96,96,.14);color:var(--ros);}
+.cf .tld,.cf .tli::before{background:var(--grn)}.cf .bdg{background:rgba(95,168,120,.14);color:var(--grn);}
+.ck .tld,.ck .tli::before{background:#6a7ab1}.ck .bdg{background:rgba(106,122,177,.14);color:#6a7ab1;}
+.leg{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;}
+.li{display:flex;align-items:center;gap:4px;font-size:.66rem;color:var(--dim);}
+.ld{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.dxps{display:flex;align-items:center;gap:12px;background:var(--gof);border:1px solid rgba(201,168,76,.13);border-radius:11px;padding:9px 13px;margin-bottom:12px;}
+.dxpn{font-family:'Amiri',serif;font-size:1.4rem;color:var(--xp);line-height:1;}
+.dxpl{font-size:.67rem;color:var(--dim);}
+.fb{background:linear-gradient(135deg,rgba(201,168,76,.07),rgba(95,168,160,.07));border:1px solid rgba(201,168,76,.16);border-radius:var(--r);padding:10px 13px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.fbi{font-size:.77rem;color:var(--sft);}
+.fbi strong{color:var(--gold);display:block;margin-bottom:1px;}
+.fbt{display:flex;gap:13px;}
+.fbte{text-align:center;}
+.fbtl{font-size:.58rem;color:var(--dim);text-transform:uppercase;letter-spacing:.04em;}
+.fbtv{font-family:'Amiri',serif;font-size:.98rem;color:var(--gold);}
+.lvls{display:flex;align-items:center;gap:18px;margin-bottom:18px;}
+.ringw{position:relative;width:86px;height:86px;flex-shrink:0;}
+.ringw svg{transform:rotate(-90deg);}
+.ringc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ringn{font-family:'Amiri',serif;font-size:1.35rem;color:var(--xp);line-height:1;}
+.ringl{font-size:.56rem;color:var(--dim);text-transform:uppercase;}
+.lvi h3{font-family:'Amiri',serif;font-size:1.2rem;}
+.lvi p{font-size:.74rem;color:var(--dim);margin-top:3px;}
+.xpnxt{font-size:.71rem;color:var(--xp);margin-top:5px;}
+.xt{width:100%;border-collapse:collapse;}
+.xt th{font-size:.6rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;padding:5px 8px;text-align:left;border-bottom:1px solid var(--brd);}
+.xt td{padding:6px 8px;font-size:.79rem;border-bottom:1px solid rgba(46,43,34,.4);}
+.xt tr:last-child td{border-bottom:none;}
+.xd{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle;}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:9px;margin-bottom:18px;}
+.bcard{background:var(--card);border:1px solid var(--brd);border-radius:11px;padding:12px;text-align:center;transition:all .15s;}
+.bcard.ok{border-color:rgba(232,160,32,.35);background:rgba(232,160,32,.05);}
+.bcard:not(.ok){opacity:.32;filter:grayscale(.7);}
+.bcic{font-size:1.5rem;margin-bottom:4px;}
+.bcn{font-size:.71rem;font-weight:600;color:var(--txt);}
+.bcd{font-size:.61rem;color:var(--dim);margin-top:2px;line-height:1.35;}
+.stabs{display:flex;gap:4px;margin-bottom:13px;flex-wrap:wrap;}
+.stab{padding:5px 13px;border-radius:7px;cursor:pointer;font-size:.75rem;color:var(--dim);border:1px solid var(--brd);background:none;transition:all .14s;}
+.stab.active{color:var(--blu);border-color:var(--blu);background:rgba(95,154,177,.08);}
+.spane{display:none;}
+.spane.active{display:block;}
+.mc{background:var(--card);border:1px solid var(--brd);border-radius:11px;padding:12px;margin-bottom:8px;cursor:pointer;transition:all .14s;}
+.mc:hover{border-color:var(--blu);}
+.mch{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.mct{font-size:.84rem;font-weight:500;color:var(--txt);}
+.mcp{font-family:'Amiri',serif;font-size:.98rem;color:var(--blu);}
+.mcb{background:var(--brd);border-radius:3px;height:4px;margin-top:6px;}
+.mcbf{height:100%;border-radius:3px;background:var(--blu);transition:width .4s;}
+.mcd{font-size:.69rem;color:var(--dim);margin-top:3px;}
+.rc{background:var(--card);border:1px solid var(--brd);border-radius:11px;padding:12px;margin-bottom:7px;position:relative;}
+.rd{font-size:.61rem;color:var(--dim);margin-bottom:3px;}
+.rt{font-size:.84rem;font-weight:500;color:var(--txt);margin-bottom:3px;}
+.rb{font-size:.74rem;color:var(--sft);line-height:1.5;}
+.rtgs{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;}
+.rtg{font-size:.58rem;padding:2px 7px;border-radius:7px;background:rgba(95,154,177,.11);color:var(--blu);border:1px solid rgba(95,154,177,.18);}
+.del{position:absolute;right:9px;top:9px;background:none;border:none;color:var(--dim);cursor:pointer;font-size:.7rem;}
+.del:hover{color:var(--ros);}
+.rpe{background:var(--card);border:1px solid var(--brd);border-radius:11px;padding:12px;margin-bottom:7px;transition:all .15s;}
+.rpe.ok{border-color:rgba(95,168,120,.3);}
+.rpe.gold{border-color:rgba(201,168,76,.3);}
+.rpnum{font-size:.64rem;text-transform:uppercase;letter-spacing:.04em;color:var(--dim);}
+.rptitle{font-size:.84rem;font-weight:500;color:var(--txt);margin-top:2px;}
+.rst{display:inline-flex;align-items:center;gap:3px;font-size:.64rem;padding:2px 8px;border-radius:8px;margin-top:4px;}
+.rstb{background:rgba(122,112,96,.13);color:var(--dim);}
+.rstr{background:rgba(95,154,177,.13);color:var(--blu);}
+.rstv{background:rgba(95,168,120,.13);color:var(--grn);}
+.rstn{background:rgba(201,168,76,.13);color:var(--gold);}
+.rpprog{display:flex;align-items:center;gap:8px;margin-top:7px;}
+.rppct{font-size:.7rem;color:var(--xp);font-weight:600;flex-shrink:0;}
+.pgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:13px;}
+.pc{background:var(--card);border:1px solid var(--brd);border-radius:8px;padding:7px 3px;text-align:center;cursor:pointer;transition:all .15s;}
+.pc:hover{border-color:var(--god);}
+.pc.done{background:rgba(201,168,76,.09);border-color:var(--god);}
+.pn{font-size:.58rem;color:var(--dim);text-transform:uppercase;letter-spacing:.03em;}
+.pi{font-size:1.1rem;margin:3px 0;}
+.wgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px;}
+.wd{background:var(--card);border:1px solid var(--brd);border-radius:9px;padding:8px 4px;text-align:center;cursor:pointer;transition:all .14s;}
+.wd:hover{border-color:var(--god);}
+.wd.today{border-color:var(--gold);background:rgba(201,168,76,.05);}
+.wdn{font-size:.58rem;text-transform:uppercase;letter-spacing:.04em;color:var(--dim);}
+.wdd{font-family:'Amiri',serif;font-size:1.1rem;color:var(--txt);margin:2px 0;}
+.wd.today .wdd{color:var(--gold);}
+.wdots{display:flex;justify-content:center;gap:3px;flex-wrap:wrap;min-height:9px;}
+.wdot{width:5px;height:5px;border-radius:50%;}
+.na{background:var(--card);border:1px solid var(--brd);border-radius:var(--r);padding:12px;width:100%;color:var(--txt);font-family:'DM Sans',sans-serif;font-size:.82rem;line-height:1.6;resize:vertical;min-height:95px;margin-bottom:8px;}
+.na:focus{outline:none;border-color:var(--god);}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+@media(max-width:580px){.sg{grid-template-columns:1fr;}}
+input[type=range]{-webkit-appearance:none;width:100%;height:5px;background:var(--brd);border-radius:3px;outline:none;padding:0;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;background:var(--blu);border-radius:50%;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">⭐ +0 XP</div>
+
+<!-- MODALS -->
+<div class="overlay" id="mReal">
+<div class="modal">
+  <div class="mhd">➕ Ajouter une réalisation<button class="mx" onclick="cm('mReal')">✕</button></div>
+  <div class="fg"><label class="fl">Titre</label><input id="rTitle" placeholder="Ex: Audit EPI atelier production"></div>
+  <div class="fg"><label class="fl">Description</label><textarea id="rDesc" placeholder="Détails, résultats, impact obtenu…"></textarea></div>
+  <div class="frow">
+    <div class="fg"><label class="fl">Catégorie</label>
+      <select id="rCat"><option>Document SST</option><option>Inspection terrain</option><option>Formation personnel</option><option>Analyse de risques</option><option>Procédure / Règle</option><option>Réunion / Présentation</option><option>Plan d'action</option><option>Autre</option></select></div>
+    <div class="fg"><label class="fl">Importance (XP)</label>
+      <select id="rImp"><option value="1">Mineure · +5 XP</option><option value="2">Normale · +15 XP</option><option value="3" selected>Importante · +30 XP</option><option value="4">Majeure · +50 XP</option></select></div>
+  </div>
+  <div class="gap"><button class="btn" onclick="saveReal()">Enregistrer</button><button class="btng" onclick="cm('mReal')">Annuler</button></div>
+</div></div>
+
+<div class="overlay" id="mRap">
+<div class="modal">
+  <div class="mhd">📄 Nouveau rapport<button class="mx" onclick="cm('mRap')">✕</button></div>
+  <div class="fg"><label class="fl">Titre du rapport</label><input id="rpTitle" placeholder="Ex: Rapport hebdomadaire S1"></div>
+  <div class="frow">
+    <div class="fg"><label class="fl">Type</label>
+      <select id="rpType"><option>Rapport journalier</option><option>Rapport hebdomadaire</option><option>Rapport de visite terrain</option><option>Rapport d'incident</option><option>Note de synthèse</option><option>Rapport final de stage</option></select></div>
+    <div class="fg"><label class="fl">Statut initial</label>
+      <select id="rpStat"><option value="b">Brouillon · +10 XP</option><option value="r">Rédigé · +25 XP</option><option value="v">Validé · +45 XP</option><option value="n">Rendu · +60 XP</option></select></div>
+  </div>
+  <div class="fg"><label class="fl">Avancement de rédaction (%)</label>
+    <input type="range" id="rpPct" min="0" max="100" step="5" oninput="document.getElementById('rpPctV').textContent=this.value+'%'">
+    <div style="text-align:right;font-size:.78rem;color:var(--blu);margin-top:2px" id="rpPctV">0%</div></div>
+  <div class="fg"><label class="fl">Contenu / Résumé</label><textarea id="rpContent" placeholder="Activités, observations, recommandations, problèmes identifiés…" style="min-height:80px"></textarea></div>
+  <div class="gap"><button class="btn" onclick="saveRap()">Enregistrer</button><button class="btng" onclick="cm('mRap')">Annuler</button></div>
+</div></div>
+
+<div class="overlay" id="mMod">
+<div class="modal">
+  <div class="mhd" id="mModT">Module<button class="mx" onclick="cm('mMod')">✕</button></div>
+  <input type="hidden" id="mModI">
+  <div class="fg"><label class="fl">Avancement (%)</label>
+    <input type="range" id="mModR" min="0" max="100" step="5" oninput="document.getElementById('mModRV').textContent=this.value+'%'">
+    <div style="text-align:right;font-size:.78rem;color:var(--blu);margin-top:2px" id="mModRV">0%</div></div>
+  <div class="fg"><label class="fl">Mes notes sur ce module</label>
+    <textarea id="mModN" placeholder="Points appris, difficultés, questions à poser au tuteur…"></textarea></div>
+  <div class="gap"><button class="btn" onclick="saveMod()">Sauvegarder</button><button class="btng" onclick="cm('mMod')">Annuler</button></div>
+</div></div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="brand">مُنظِّمي <em>Stage Tesca · Ramadan</em></div>
+  <div class="xpw">
+    <div><div class="xpn" id="topXP">0 <small>XP total</small></div></div>
+    <div class="lvchip" id="topLvl">🌱 Débutant</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="SP('day')">📅 Journée</div>
+  <div class="tab" onclick="SP('score')">⭐ Score</div>
+  <div class="tab" onclick="SP('stage')">🏢 Stage</div>
+  <div class="tab" onclick="SP('pray')">🕌 Prières</div>
+  <div class="tab" onclick="SP('week')">📊 Semaine</div>
+  <div class="tab" onclick="SP('notes')">📝 Notes</div>
+  <div class="tab" onclick="SP('set')">⚙️ Réglages</div>
+</div>
+
+<div class="main">
+
+<!-- DAY -->
+<div id="page-day" class="page active">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <div><div style="font-family:'Amiri',serif;font-size:1.5rem" id="dTitle">Lundi</div><div style="font-size:.75rem;color:var(--dim)" id="dSub">…</div></div>
+    <div style="display:flex;gap:5px">
+      <button class="btng btnsm" onclick="CD(-1)">‹</button>
+      <button class="btng btnsm" onclick="GT()">Auj.</button>
+      <button class="btng btnsm" onclick="CD(1)">›</button>
+    </div>
+  </div>
+  <div class="dxps">
+    <div><div class="dxpn" id="dxpN">0</div><div class="dxpl">XP aujourd'hui</div></div>
+    <div style="flex:1"><div class="pb"><div class="pbf" id="dxpF" style="width:0%;background:linear-gradient(90deg,var(--gold),var(--xp))"></div></div><div class="pbl" id="dxpL">0 / 0 XP potentiels</div></div>
+  </div>
+  <div class="fb">
+    <div class="fbi"><strong>🌙 Jeûne du jour — Ramadan</strong>Fajr → Maghreb · بسم الله</div>
+    <div class="fbt">
+      <div class="fbte"><div class="fbtl">Fajr</div><div class="fbtv">05:47</div></div>
+      <div class="fbte"><div class="fbtl">Dhohr</div><div class="fbtv">13:10</div></div>
+      <div class="fbte"><div class="fbtl">Maghreb</div><div class="fbtv">18:52</div></div>
+    </div>
+  </div>
+  <div class="leg">
+    <div class="li"><div class="ld" style="background:var(--gold)"></div>Prière</div>
+    <div class="li"><div class="ld" style="background:var(--tel)"></div>Coran</div>
+    <div class="li"><div class="ld" style="background:var(--blu)"></div>Stage</div>
+    <div class="li"><div class="ld" style="background:var(--prp)"></div>Cours</div>
+    <div class="li"><div class="ld" style="background:var(--ros)"></div>Maison</div>
+    <div class="li"><div class="ld" style="background:var(--grn)"></div>Soin</div>
+    <div class="li"><div class="ld" style="background:var(--xp)"></div>XP</div>
+  </div>
+  <!-- SLEEP TRACKER -->
+  <div class="card mt mb" id="sleepCard">
+    <div class="cardt">💤 Suivi du sommeil</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+      <div class="fg" style="margin:0">
+        <label class="fl">Heure de coucher 🌙</label>
+        <input type="time" id="sleepStart" onchange="calcSleep()" value="23:20">
+      </div>
+      <div class="fg" style="margin:0">
+        <label class="fl">Heure de réveil ☀️</label>
+        <input type="time" id="sleepEnd" onchange="calcSleep()" value="05:40">
+      </div>
+    </div>
+    <div id="sleepResult" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <div style="text-align:center;flex:1;min-width:80px">
+        <div style="font-family:'Amiri',serif;font-size:2rem;color:#6a7ab1;line-height:1" id="sleepHours">—</div>
+        <div style="font-size:.65rem;color:var(--dim);margin-top:3px;text-transform:uppercase;letter-spacing:.05em">Heures de sommeil</div>
+      </div>
+      <div style="flex:2;min-width:140px">
+        <div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--dim);margin-bottom:5px">
+          <span id="sleepQualityLabel">—</span>
+          <span style="color:#6a7ab1" id="sleepPctLabel">—</span>
+        </div>
+        <div class="pb"><div class="pbf" id="sleepPB" style="width:0%;background:#6a7ab1"></div></div>
+        <div style="font-size:.62rem;color:var(--dim);margin-top:4px">Objectif recommandé : 7h (adulte actif + Ramadan)</div>
+      </div>
+    </div>
+    <div id="sleepTip" style="margin-top:10px;font-size:.73rem;border-radius:8px;padding:7px 11px;display:none"></div>
+    <div style="margin-top:12px">
+      <div style="font-size:.67rem;color:var(--dim);margin-bottom:7px;text-transform:uppercase;letter-spacing:.05em">Historique cette semaine</div>
+      <div id="sleepWeekBars" style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;align-items:end;height:52px"></div>
+      <div id="sleepWeekDays" style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:4px"></div>
+    </div>
+  </div>
+
+  <div class="tl" id="tl"></div>
+</div>
+
+<!-- SCORE -->
+<div id="page-score" class="page">
+  <div class="ph"><h1>⭐ Score & Progression</h1><p>Chaque tâche accomplie te rapporte des points d'expérience</p></div>
+  <div class="lvls" id="lvlSect"></div>
+  <div class="sgrid mb">
+    <div class="sc"><div class="sn" id="sXPt">0</div><div class="sl">XP Total</div></div>
+    <div class="sc"><div class="sn" id="sXPd">0</div><div class="sl">Aujourd'hui</div></div>
+    <div class="sc"><div class="sn" id="sXPw">0</div><div class="sl">Cette semaine</div></div>
+    <div class="sc"><div class="sn" id="sStr">0🔥</div><div class="sl">Jours d'affilée</div></div>
+  </div>
+  <div class="card mb">
+    <div class="cardt">💤 Sommeil cette semaine</div>
+    <div id="scoreSleepGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:10px"></div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <div style="flex:1;min-width:100px;text-align:center">
+        <div style="font-family:'Amiri',serif;font-size:1.5rem;color:#6a7ab1;line-height:1" id="scoreAvgSleep">—</div>
+        <div style="font-size:.65rem;color:var(--dim);margin-top:3px;text-transform:uppercase;letter-spacing:.04em">Moyenne/nuit</div>
+      </div>
+      <div style="flex:1;min-width:100px;text-align:center">
+        <div style="font-family:'Amiri',serif;font-size:1.5rem;color:#6a7ab1;line-height:1" id="scoreBestSleep">—</div>
+        <div style="font-size:.65rem;color:var(--dim);margin-top:3px;text-transform:uppercase;letter-spacing:.04em">Meilleure nuit</div>
+      </div>
+      <div style="flex:1;min-width:100px;text-align:center">
+        <div style="font-family:'Amiri',serif;font-size:1.5rem;color:#6a7ab1;line-height:1" id="scoreWorstSleep">—</div>
+        <div style="font-size:.65rem;color:var(--dim);margin-top:3px;text-transform:uppercase;letter-spacing:.04em">Nuit la plus courte</div>
+      </div>
+      <div style="flex:1;min-width:100px;text-align:center">
+        <div style="font-family:'Amiri',serif;font-size:1.5rem;color:#6a7ab1;line-height:1" id="scoreGoodNights">—</div>
+        <div style="font-size:.65rem;color:var(--dim);margin-top:3px;text-transform:uppercase;letter-spacing:.04em">Nuits ≥ 6h</div>
+      </div>
+    </div>
+  </div>
+  <div class="card mb"><div class="cardt">📊 XP par catégorie</div><table class="xt" id="xtable"></table></div>
+  <div class="card mb"><div class="cardt">🏅 Badges & Accomplissements</div><div class="bgrid" id="bgrid"></div></div>
+  <div class="card"><div class="cardt">🎯 Tous les niveaux</div><div id="lvlList"></div></div>
+</div>
+
+<!-- STAGE -->
+<div id="page-stage" class="page">
+  <div class="ph"><h1>🏢 Stage Tesca — SST</h1><p>Suivi complet · Mise en place du système Santé & Sécurité au Travail</p></div>
+  <div class="sgrid">
+    <div class="sc"><div class="sn" id="ss1">0</div><div class="sl">Réalisations</div></div>
+    <div class="sc"><div class="sn" id="ss2">0</div><div class="sl">Rapports</div></div>
+    <div class="sc"><div class="sn" id="ss3">0%</div><div class="sl">Formation moy.</div></div>
+    <div class="sc"><div class="sn" id="ss4">0</div><div class="sl">XP Stage</div></div>
+  </div>
+  <div class="card mb">
+    <div class="cardt">Avancement global du stage</div>
+    <div id="globalBars"></div>
+  </div>
+  <div class="stabs">
+    <button class="stab active" onclick="SST('form',this)">📚 Formation</button>
+    <button class="stab" onclick="SST('real',this)">✅ Réalisations</button>
+    <button class="stab" onclick="SST('rap',this)">📄 Rapports</button>
+  </div>
+  <div class="spane active" id="spane-form">
+    <div style="font-size:.73rem;color:var(--dim);margin-bottom:11px">Clique sur un module pour mettre à jour l'avancement et tes notes</div>
+    <div id="modList"></div>
+  </div>
+  <div class="spane" id="spane-real">
+    <div class="gap mb"><button class="btn" onclick="om('mReal')">+ Ajouter une réalisation</button></div>
+    <div id="realList"></div>
+  </div>
+  <div class="spane" id="spane-rap">
+    <div class="gap mb"><button class="btn" onclick="om('mRap')">+ Nouveau rapport</button></div>
+    <div id="rapList"></div>
+  </div>
+</div>
+
+<!-- PRIÈRES -->
+<div id="page-pray" class="page">
+  <div class="ph"><h1>🕌 Mes Prières</h1><p>5 prières quotidiennes + 2 prières de nuit · +15 XP chacune</p></div>
+  <div class="pgrid" id="pgrid"></div>
+  <div class="card mt">
+    <div class="pb"><div class="pbf" id="prayPB" style="width:0%;background:var(--gold)"></div></div>
+    <div class="pbl" id="prayLbl">0 / 7 prières accomplies</div>
+  </div>
+  <div class="card mt" style="text-align:center">
+    <div style="font-family:'Amiri',serif;font-size:1.1rem;direction:rtl;color:var(--gol);line-height:2">اللهم أعني على ذكرك وشكرك وحسن عبادتك</div>
+    <div style="font-size:.72rem;color:var(--dim);margin-top:4px">"Ô Allah, aide-moi à Te mentionner, à T'être reconnaissant, et à T'adorer comme il se doit."</div>
+  </div>
+</div>
+
+<!-- SEMAINE -->
+<div id="page-week" class="page">
+  <div class="ph"><h1>📊 Vue Semaine</h1><p>Clique sur un jour pour y accéder</p></div>
+  <div class="wgrid" id="wgrid"></div>
+  <div class="sgrid">
+    <div class="sc"><div class="sn" id="wP">0</div><div class="sl">Prières/jour</div></div>
+    <div class="sc"><div class="sn">5</div><div class="sl">Jours de stage</div></div>
+    <div class="sc"><div class="sn">12h</div><div class="sl">Cours/semaine</div></div>
+    <div class="sc"><div class="sn" id="wXP">0</div><div class="sl">XP semaine</div></div>
+  </div>
+</div>
+
+<!-- NOTES -->
+<div id="page-notes" class="page">
+  <div class="ph"><h1>📝 Notes</h1><p>Réflexions, idées, rappels du jour</p></div>
+  <textarea class="na" id="noteA" placeholder="Mes notes du jour, objectifs SST, rappels importants…"></textarea>
+  <div class="gap">
+    <button class="btn" onclick="saveNote()">Sauvegarder</button>
+    <button class="btng" onclick="clearNote()">Effacer</button>
+  </div>
+  <div class="mt"><div class="h2">Rappels</div>
+    <div style="display:grid;gap:7px">
+      <div class="card" style="padding:10px 13px;font-size:.81rem">🏢 <strong style="color:var(--blu)">Stage Tesca</strong> — Avancer sur le Document Unique · Préparer le rapport</div>
+      <div class="card" style="padding:10px 13px;font-size:.81rem">📚 <strong style="color:var(--prp)">Cours CM1</strong> — Vérifier exercices · Préparer le matériel</div>
+      <div class="card" style="padding:10px 13px;font-size:.81rem">🌙 <strong style="color:var(--gold)">Ramadan</strong> — Intention avant Fajr · Iftar doux · Tahajjud</div>
+    </div>
+  </div>
+</div>
+
+<!-- RÉGLAGES -->
+<div id="page-set" class="page">
+  <div class="ph"><h1>⚙️ Réglages</h1><p>Active les activités optionnelles du jour</p></div>
+  <div class="sg">
+    <div class="card"><div class="cardt">🌿 Soins</div>
+      <div class="row"><span>Douche</span><div class="toggle" id="tg-sh" onclick="TG(this)"></div></div>
+      <div class="row"><span>Sport</span><div class="toggle" id="tg-sp" onclick="TG(this)"></div></div>
+      <div class="row"><span>Skin care</span><div class="toggle" id="tg-sk" onclick="TG(this)"></div></div>
+      <div class="row"><span>Hair care</span><div class="toggle" id="tg-ha" onclick="TG(this)"></div></div>
+    </div>
+    <div class="card"><div class="cardt">📖 Spirituel</div>
+      <div class="row"><span>Coran matin</span><div class="toggle on" id="tg-qm" onclick="TG(this)"></div></div>
+      <div class="row"><span>Coran soir</span><div class="toggle on" id="tg-qe" onclick="TG(this)"></div></div>
+      <div class="row"><span>Tahajjud</span><div class="toggle on" id="tg-tj" onclick="TG(this)"></div></div>
+    </div>
+    <div class="card"><div class="cardt">🏠 Maison</div>
+      <div class="row"><span>Ménage</span><div class="toggle" id="tg-mn" onclick="TG(this)"></div></div>
+      <div class="row"><span>Prép. Iftar</span><div class="toggle on" id="tg-if" onclick="TG(this)"></div></div>
+      <div class="row"><span>Prép. Suhoor</span><div class="toggle on" id="tg-su" onclick="TG(this)"></div></div>
+    </div>
+    <div class="card"><div class="cardt">ℹ️ Horaires fixes</div>
+      <div class="row"><span>Stage Lun–Ven</span><span style="font-size:.7rem;color:var(--dim)">8:30–16:00</span></div>
+      <div class="row"><span>Transport</span><span style="font-size:.7rem;color:var(--dim)">1h × 2</span></div>
+      <div class="row"><span>Aide devoirs Lun</span><span style="font-size:.7rem;color:var(--dim)">20h · 2h</span></div>
+      <div class="row"><span>Aide devoirs Sam/Dim</span><span style="font-size:.7rem;color:var(--dim)">11h · 2h</span></div>
+      <div class="row"><span>Soutien Ven</span><span style="font-size:.7rem;color:var(--dim)">20h · 2h</span></div>
+      <div class="row"><span>Soutien Sam/Dim</span><span style="font-size:.7rem;color:var(--dim)">14h · 2h</span></div>
+    </div>
+  </div>
+  <div class="mt gap">
+    <button class="btn" onclick="applySet()">Appliquer</button>
+    <button class="btng" onclick="if(confirm('Effacer TOUTES les données ?')){localStorage.clear();location.reload();}">🗑 Réinitialiser</button>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// STATE
+const DS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const DSH=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+const MN=['jan','fév','mar','avr','mai','jun','jul','aoû','sep','oct','nov','déc'];
+let cd=new Date();
+let done=JSON.parse(localStorage.getItem('done')||'{}');
+let prays=JSON.parse(localStorage.getItem('prays')||'{}');
+let ST=JSON.parse(localStorage.getItem('ST')||'{"sh":false,"sp":false,"sk":false,"ha":false,"qm":true,"qe":true,"tj":true,"mn":false,"if":true,"su":true}');
+let reals=JSON.parse(localStorage.getItem('reals')||'[]');
+let raps=JSON.parse(localStorage.getItem('raps')||'[]');
+let mods=JSON.parse(localStorage.getItem('mods')||JSON.stringify(dMods()));
+let notesTxt=localStorage.getItem('notes')||'';
+
+function dMods(){return[
+  {t:'Droit du travail & réglementation SST',d:'Code du travail, obligations, normes ISO 45001',pct:0,n:''},
+  {t:'Identification & évaluation des risques',d:'Document Unique (DU), AMDEC, analyse par poste',pct:0,n:''},
+  {t:'Prévention des risques chimiques',d:'FDS, CMR, stockage produits dangereux',pct:0,n:''},
+  {t:'Prévention incendie & évacuation',d:"Plans d'évacuation, moyens de secours, SSI",pct:0,n:''},
+  {t:'EPI — Équipements de Protection Individuelle',d:'Sélection, entretien, formation port EPI',pct:0,n:''},
+  {t:'Accidents du travail & enquête',d:"Déclaration, analyse des causes, arbre des causes",pct:0,n:''},
+  {t:'Formation & sensibilisation du personnel',d:'Plans de formation, affichages, réunions SST',pct:0,n:''},
+  {t:'Rédaction procédures & rapports SST',d:'Modèles rapports, PDCA, indicateurs KPI',pct:0,n:''},
+];}
+
+// XP SYSTEM
+const XP={salat:15,quran:10,work:20,cours:25,home:5,self:8,sleep:3};
+const XP_RI=[0,5,15,30,50];
+const XP_RS={b:10,r:25,v:45,n:60};
+const LVL=[
+  {m:0,t:'Débutant',ic:'🌱'},{m:100,t:'En chemin',ic:'🌿'},{m:300,t:'Engagé',ic:'⚡'},
+  {m:600,t:'Sérieux',ic:'🔥'},{m:1000,t:'Acharné',ic:'💪'},{m:1600,t:'Expert',ic:'🎯'},
+  {m:2500,t:'Maître',ic:'🏆'},{m:4000,t:'Excellence',ic:'✨'},
+];
+const BADGES=[
+  {ic:'🤲',n:'Première Prière',d:'Accomplis ta première prière',fn:()=>Object.values(prays).some(Boolean)},
+  {ic:'📿',n:'7 Prières/Jour',d:'Toutes les prières du jour',fn:()=>{const dk=new Date().toDateString();return PL.filter(p=>prays[dk+'_'+p.id]).length===PL.length;}},
+  {ic:'📖',n:'Lecteur du Coran',d:'Lis le Coran 5 jours',fn:()=>Object.keys(done).filter(k=>k.endsWith('quran_m')&&done[k]).length>=5},
+  {ic:'🏢',n:'Stagiaire actif',d:'5 jours de stage validés',fn:()=>Object.keys(done).filter(k=>k.endsWith('stage_start')&&done[k]).length>=5},
+  {ic:'📝',n:'Premier rapport',d:'Rédige ton premier rapport',fn:()=>raps.length>=1},
+  {ic:'✅',n:'Première réalisation',d:'Ajoute une réalisation',fn:()=>reals.length>=1},
+  {ic:'🔥',n:'Série 7 jours',d:'7 jours consécutifs actifs',fn:()=>streak()>=7},
+  {ic:'⭐',n:'500 XP',d:'Accumule 500 XP',fn:()=>totalXP()>=500},
+  {ic:'🎯',n:'Rapport Rendu',d:'Rends un rapport au tuteur',fn:()=>raps.some(r=>r.s==='n')},
+  {ic:'🏆',n:'1000 XP',d:'Accumule 1000 XP',fn:()=>totalXP()>=1000},
+  {ic:'💯',n:'Module complet',d:'Finir un module à 100%',fn:()=>mods.some(m=>m.pct===100)},
+  {ic:'🌙',n:'Ramadan 7 jours',d:'7 Iftars validés',fn:()=>Object.keys(done).filter(k=>k.endsWith('iftar')&&done[k]).length>=7},
+];
+
+function totalXP(){
+  let x=0;
+  for(const[k,v] of Object.entries(done)){if(!v)continue;const id=k.split('_').slice(4).join('_');const it=findIT(id);if(it)x+=XP[it.cat]||0;}
+  for(const v of Object.values(prays)){if(v)x+=15;}
+  for(const r of reals)x+=XP_RI[r.imp]||0;
+  for(const r of raps)x+=XP_RS[r.s]||0;
+  for(const m of mods)x+=Math.floor(m.pct/10)*5;
+  return x;
+}
+function dayXP(date){
+  const dk=fmtKey(date);let x=0;
+  for(const[k,v] of Object.entries(done)){if(!v||!k.startsWith(dk+'_'))continue;const id=k.slice(dk.length+1);const it=findIT(id);if(it)x+=XP[it.cat]||0;}
+  const dkStr=date.toDateString();
+  for(const[k,v] of Object.entries(prays)){if(v&&k.startsWith(dkStr))x+=15;}
+  return x;
+}
+function fmtKey(d){return d.toDateString().replace(/ /g,'_');}
+function weekXP(){const t=new Date(),s=new Date(t);s.setDate(t.getDate()-t.getDay());let x=0;for(let i=0;i<7;i++){const d=new Date(s);d.setDate(s.getDate()+i);x+=dayXP(d);}return x;}
+function streak(){let s=0,t=new Date();for(let i=0;i<90;i++){const d=new Date(t);d.setDate(t.getDate()-i);if(dayXP(d)>0)s++;else if(i>0)break;}return s;}
+function getLvl(x){let l=0;for(let i=LVL.length-1;i>=0;i--){if(x>=LVL[i].m){l=i;break;}}return l;}
+function catXP(cat){let x=0;for(const[k,v] of Object.entries(done)){if(!v)continue;const id=k.split('_').slice(4).join('_');const it=findIT(id);if(it&&it.cat===cat)x+=XP[cat]||0;}return x;}
+function findIT(id){const t=new Date();for(let i=0;i<14;i++){const d=new Date(t);d.setDate(t.getDate()-i);const f=getSched(d).find(s=>s.id===id);if(f)return f;}return null;}
+
+function toast(xp,lbl){const el=document.getElementById('toast');el.textContent='⭐ +'+xp+' XP — '+lbl;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2400);}
+function updateTop(){const x=totalXP(),li=getLvl(x),lv=LVL[li];document.getElementById('topXP').innerHTML=x+' <small>XP total</small>';document.getElementById('topLvl').textContent=lv.ic+' '+lv.t;}
+
+// SCHEDULE
+function getSched(date){
+  const dw=date.getDay();
+  const wd=dw>=1&&dw<=5,fri=dw===5,sat=dw===6,sun=dw===0,mon=dw===1,wknd=sat||sun;
+  const it=[];
+  const a=(tm,lb,sb,ct,bg,id)=>it.push({time:tm,label:lb,sub:sb,cat:ct,badge:bg,id});
+  a('00:00','Prière de nuit (Tahajjud)',"Avant de dormir — Dou'a et istighfar",'salat','Nuit','tahajjud');
+  a('00:30','Suhoor (Pré-Fajr)','Préparer et manger le Suhoor','home','Suhoor','suhoor');
+  a('05:47','🌅 Salat Al-Fajr',"Prière de l'aube · Début du jeûne",'salat','Fajr','fajr');
+  a('06:10','Lecture du Coran','20–30 min après Fajr · Tadabbur','quran','Coran','quran_m');
+  a('06:45','Révision stage / SST','Préparer la journée, relire ses notes','work','Travail','prep');
+  if(wd){
+    a('07:30','Départ — Transport','1h de trajet vers Tesca','work','Transport','transport_go');
+    a('08:30','🏢 Stage Tesca — Début','Mise en place système SST Tesca','work','Stage','stage_start');
+    a('12:00','Pause — Dzikr & repos','Dhikr, repos · Jeûne en cours','salat','Pause','dhikr_mid');
+    a('13:10','Salat Adh-Dhohr','Prière du midi','salat','Dhohr','dhohr');
+    a('16:00','🏢 Stage Tesca — Fin','Fin de journée · Bilan, notes du jour','work','Stage','stage_end');
+    a('17:00','Retour maison','1h de transport','work','Transport','transport_back');
+    a('17:30','Salat Al-Asr',"Prière de l'après-midi",'salat','Asr','asr');
+    a('18:00',"Préparation de l'Iftar","Cuisine, repos, dou'a avant rupture",'home','Iftar','iftar_prep');
+    a('18:52','🌙 Iftar — Rupture du jeûne','Bismillah · Dater ou eau en premier','home','Iftar','iftar');
+    a('19:10','Salat Al-Maghreb','Prière du coucher du soleil','salat','Maghreb','maghreb');
+    a('19:35','Repas complet du soir','Manger calmement','home','Repas','dinner');
+    a('20:30','Salat Al-Isha','Prière du soir','salat','Isha','isha');
+    if(mon)a('20:00','📚 Aide aux devoirs — CM1','Élèves de CM1 · 2h','cours','Aide devoirs','aide_lun');
+    if(fri)a('20:00','📚 Cours de soutien','2h · Vendredi soir','cours','Soutien','soutien_ven');
+    if(!mon&&!fri)a('21:00','Lecture Coran (soir)','Après Isha · Tadabbur · Réflexion','quran','Coran','quran_e');
+  }
+  if(wknd){
+    if(ST.sp)a('07:50','🏃 Sport','Cardio léger, stretching, marche','self','Sport','sport');
+    if(ST.sh)a('08:10','🚿 Douche','Soin du corps','self','Douche','shower');
+    if(ST.sk)a('08:25','💧 Skin care','Routine soin du visage','self','Skin','skin');
+    if(ST.ha)a('09:20','💆 Hair care','Soin et entretien des cheveux','self','Hair','hair');
+    if(ST.mn)a('09:00','🧹 Ménage','Nettoyage, rangement, organisation','home','Maison','menage');
+    a('11:00','📚 Aide aux devoirs — CM1','Élèves de CM1 · 2h','cours','Aide devoirs','aide_wknd');
+    a('13:10','Salat Adh-Dhohr','Prière du midi','salat','Dhohr','dhohr');
+    a('14:00','📚 Cours de soutien','2h · '+(sat?'Samedi':'Dimanche'),'cours','Soutien','soutien_wknd');
+    a('17:30','Salat Al-Asr',"Prière de l'après-midi",'salat','Asr','asr');
+    a('18:00',"Préparation de l'Iftar","Cuisine, repos, dou'a",'home','Iftar','iftar_prep');
+    a('18:52','🌙 Iftar — Rupture du jeûne','Bismillah · Dater ou eau','home','Iftar','iftar');
+    a('19:10','Salat Al-Maghreb','Coucher du soleil','salat','Maghreb','maghreb');
+    a('19:35','Repas complet du soir','Manger calmement','home','Repas','dinner');
+    a('20:30','Salat Al-Isha','Prière du soir','salat','Isha','isha');
+    a('21:00','Lecture Coran (soir)','Après Isha · Tadabbur','quran','Coran','quran_e');
+  }
+  a('23:00','🌙 Prière avant sommeil',"Dou'a du coucher · Ayat Al-Kursi",'salat','Nuit','sleep_prayer');
+  a('23:20','Sommeil','Repos nécessaire — dors bien 💤','sleep','Sommeil','sleep');
+  it.sort((a,b)=>a.time.localeCompare(b.time));
+  return it;
+}
+
+// TIMELINE
+const SECS={'00':'Nuit profonde','05':'Aube & Fajr','06':'Matin','07':'Préparation','08':'Stage · Journée','12':'Pause midi','13':'Après Dhohr','16':'Retour & Asr','18':'Iftar & Soirée','20':'Cours du soir','21':'Soirée tardive','23':'Coucher'};
+const CC={salat:'cs',quran:'cq',work:'cw',cours:'cc',home:'ch',self:'cf',sleep:'ck'};
+
+function renderTL(){
+  const c=document.getElementById('tl'),sched=getSched(cd),dk=fmtKey(cd);
+  c.innerHTML='';let lastSec='',dxp=0,maxXp=0;
+  sched.forEach((it,i)=>{
+    const hr=it.time.split(':')[0],sec=SECS[hr];
+    if(sec&&sec!==lastSec){const d=document.createElement('div');d.className='tls';d.textContent=sec;c.appendChild(d);lastSec=sec;}
+    const key=dk+'_'+it.id;
+    const isDone=done[key];
+    const xv=XP[it.cat]||0;maxXp+=xv;if(isDone)dxp+=xv;
+    const b=document.createElement('div');
+    b.className='tlb '+(CC[it.cat]||'');
+    b.style.animationDelay=(i*.02)+'s';
+    b.innerHTML=`<div class="tlt">${it.time}</div><div class="tldw"><div class="tld"></div></div>
+      <div class="tli${isDone?' done':''}" id="ti_${key}" onclick="toggleD('${key}',${xv},'${it.label.replace(/['"]/g,' ')}')">
+        <div class="til">${it.label}</div>
+        ${it.sub?`<div class="tis">${it.sub}</div>`:''}
+        <div class="tif"><span class="bdg">${it.badge}</span><span class="xtag">+${xv} XP</span></div>
+        <button class="chk" onclick="event.stopPropagation();toggleD('${key}',${xv},'${it.label.replace(/['"]/g,' ')}')">${isDone?'✓':'○'}</button>
+      </div>`;
+    c.appendChild(b);
+  });
+  document.getElementById('dxpN').textContent=dxp;
+  document.getElementById('dxpF').style.width=maxXp?Math.round(dxp/maxXp*100)+'%':'0%';
+  document.getElementById('dxpL').textContent=dxp+' / '+maxXp+' XP potentiels';
+}
+function toggleD(key,xv,label){
+  const was=done[key];done[key]=!was;localStorage.setItem('done',JSON.stringify(done));
+  const el=document.getElementById('ti_'+key);
+  if(el){el.classList.toggle('done',done[key]);const chk=el.querySelector('.chk');if(chk)chk.textContent=done[key]?'✓':'○';}
+  if(!was)toast(xv,label);
+  updateTop();renderTL();
+}
+
+// DAY NAV
+function upDH(){document.getElementById('dTitle').textContent=DS[cd.getDay()];document.getElementById('dSub').textContent=cd.getDate()+' '+MN[cd.getMonth()]+' '+cd.getFullYear();}
+function CD(n){cd=new Date(cd);cd.setDate(cd.getDate()+n);upDH();renderTL();loadSleepForDay();}
+function GT(){cd=new Date();upDH();renderTL();loadSleepForDay();}
+
+// PRAYERS
+const PL=[
+  {id:'tahajjud',name:'Tahajjud',ic:'🌑',time:'00:00'},
+  {id:'fajr',name:'Fajr',ic:'🌅',time:'05:47'},
+  {id:'dhohr',name:'Dhohr',ic:'☀️',time:'13:10'},
+  {id:'asr',name:'Asr',ic:'🌤️',time:'17:30'},
+  {id:'maghreb',name:'Maghreb',ic:'🌆',time:'18:52'},
+  {id:'isha',name:'Isha',ic:'🌙',time:'20:30'},
+  {id:'sleep_prayer',name:'Sommeil',ic:'💫',time:'23:00'},
+];
+function renderPrays(){
+  const g=document.getElementById('pgrid'),dk=new Date().toDateString();
+  g.innerHTML='';let d=0;
+  PL.forEach(p=>{
+    const k=dk+'_'+p.id,isDone=prays[k];if(isDone)d++;
+    const cell=document.createElement('div');cell.className='pc'+(isDone?' done':'');
+    cell.innerHTML=`<div class="pn">${p.name}</div><div class="pi">${p.ic}</div><div style="font-size:.58rem;color:var(--dim)">${p.time}</div>`;
+    cell.onclick=()=>{const was=prays[k];prays[k]=!was;localStorage.setItem('prays',JSON.stringify(prays));if(!was)toast(15,'Prière accomplie 🤲');updateTop();renderPrays();};
+    g.appendChild(cell);
+  });
+  const pct=Math.round(d/PL.length*100);
+  document.getElementById('prayPB').style.width=pct+'%';
+  document.getElementById('prayLbl').textContent=d+' / '+PL.length+' prières accomplies';
+  if(document.getElementById('wP'))document.getElementById('wP').textContent=d;
+}
+
+// SCORE PAGE
+function renderScore(){
+  const x=totalXP(),li=getLvl(x),lv=LVL[li],nxt=LVL[li+1];
+  const xInLv=x-lv.m,xNeed=nxt?nxt.m-lv.m:999,pct=Math.min(100,Math.round(xInLv/xNeed*100));
+  document.getElementById('sXPt').textContent=x;
+  document.getElementById('sXPd').textContent=dayXP(new Date());
+  document.getElementById('sXPw').textContent=weekXP();
+  document.getElementById('sStr').textContent=streak()+'🔥';
+  if(document.getElementById('wXP'))document.getElementById('wXP').textContent=weekXP();
+
+  const r=38,circ=2*Math.PI*r;
+  document.getElementById('lvlSect').innerHTML=`
+    <div class="ringw"><svg width="86" height="86" viewBox="0 0 86 86">
+      <circle cx="43" cy="43" r="${r}" fill="none" stroke="var(--brd)" stroke-width="6"/>
+      <circle cx="43" cy="43" r="${r}" fill="none" stroke="var(--xp)" stroke-width="6"
+        stroke-dasharray="${circ}" stroke-dashoffset="${circ*(1-pct/100)}" stroke-linecap="round"/>
+    </svg><div class="ringc"><div class="ringn">${li+1}</div><div class="ringl">Niveau</div></div></div>
+    <div class="lvi">
+      <h3>${lv.ic} ${lv.t}</h3><p>${x} XP total</p>
+      ${nxt?`<div class="xpnxt">+${nxt.m-x} XP pour → ${nxt.ic} ${nxt.t}</div>`:'<div class="xpnxt">🏆 Niveau maximum !</div>'}
+      <div class="pb" style="margin-top:8px"><div class="pbf" style="width:${pct}%;background:var(--xp)"></div></div>
+      <div style="font-size:.66rem;color:var(--dim);margin-top:3px">${xInLv} / ${xNeed} XP</div>
+    </div>`;
+
+  const cats=[
+    {k:'salat',l:'🕌 Prières',c:'var(--gold)'},{k:'quran',l:'📖 Coran',c:'var(--tel)'},
+    {k:'work',l:'🏢 Stage',c:'var(--blu)'},{k:'cours',l:'📚 Cours / Aide devoirs',c:'var(--prp)'},
+    {k:'home',l:'🏠 Maison & Repas',c:'var(--ros)'},{k:'self',l:'🌿 Soin / Sport',c:'var(--grn)'},
+  ];
+  const pXP=Object.values(prays).filter(Boolean).length*15;
+  const rXP=reals.reduce((a,r)=>a+(XP_RI[r.imp]||0),0);
+  const rpXP=raps.reduce((a,r)=>a+(XP_RS[r.s]||0),0);
+  const mXP=mods.reduce((a,m)=>a+Math.floor(m.pct/10)*5,0);
+  document.getElementById('xtable').innerHTML=
+    '<tr><th>Catégorie</th><th>XP/tâche</th><th>XP gagné</th></tr>'+
+    cats.map(c=>`<tr><td><span class="xd" style="background:${c.c}"></span>${c.l}</td><td style="color:var(--xp)">+${XP[c.k]}</td><td style="color:var(--sft)">${c.k==='salat'?pXP:catXP(c.k)}</td></tr>`).join('')+
+    `<tr><td><span class="xd" style="background:var(--xp)"></span>✅ Réalisations</td><td style="color:var(--xp)">+5–50</td><td style="color:var(--sft)">${rXP}</td></tr>`+
+    `<tr><td><span class="xd" style="background:var(--blu)"></span>📄 Rapports</td><td style="color:var(--xp)">+10–60</td><td style="color:var(--sft)">${rpXP}</td></tr>`+
+    `<tr><td><span class="xd" style="background:var(--blu)"></span>📚 Modules formation</td><td style="color:var(--xp)">+5/10%</td><td style="color:var(--sft)">${mXP}</td></tr>`;
+
+  document.getElementById('bgrid').innerHTML=BADGES.map(b=>{
+    const earned=b.fn();
+    return `<div class="bcard${earned?' ok':''}"><div class="bcic">${b.ic}</div><div class="bcn">${b.n}</div><div class="bcd">${b.d}</div></div>`;
+  }).join('');
+  document.getElementById('lvlList').innerHTML=LVL.map((l,i)=>`
+    <div class="row" style="${x>=l.m?'':'opacity:.3'}">
+      <span>${l.ic} ${l.t}<span style="font-size:.67rem;color:var(--dim)"> · Niv.${i+1}</span></span>
+      <span style="font-size:.74rem;color:${x>=l.m?'var(--xp)':'var(--dim)'}">${x>=l.m?'✓ Atteint':l.m+' XP'}</span>
+    </div>`).join('');
+}
+
+// STAGE PAGE
+function renderStage(){
+  const avg=mods.length?Math.round(mods.reduce((a,m)=>a+m.pct,0)/mods.length):0;
+  const stXP=reals.reduce((a,r)=>a+(XP_RI[r.imp]||0),0)+raps.reduce((a,r)=>a+(XP_RS[r.s]||0),0)+mods.reduce((a,m)=>a+Math.floor(m.pct/10)*5,0);
+  document.getElementById('ss1').textContent=reals.length;
+  document.getElementById('ss2').textContent=raps.length;
+  document.getElementById('ss3').textContent=avg+'%';
+  document.getElementById('ss4').textContent=stXP;
+
+  const realScore=Math.min(100,reals.length*10);
+  const rapScore=Math.min(100,raps.reduce((a,r)=>a+(r.s==='n'?25:r.s==='v'?18:r.s==='r'?10:5),0));
+  document.getElementById('globalBars').innerHTML=`
+    <div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--dim);margin-bottom:4px"><span>📚 Formation SST</span><span style="color:var(--blu)">${avg}%</span></div><div class="pb"><div class="pbf" style="width:${avg}%;background:var(--blu)"></div></div></div>
+    <div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--dim);margin-bottom:4px"><span>✅ Réalisations terrain</span><span style="color:var(--grn)">${realScore}%</span></div><div class="pb"><div class="pbf" style="width:${realScore}%;background:var(--grn)"></div></div></div>
+    <div><div style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--dim);margin-bottom:4px"><span>📄 Rapports</span><span style="color:var(--gold)">${rapScore}%</span></div><div class="pb"><div class="pbf" style="width:${rapScore}%;background:var(--gold)"></div></div></div>`;
+
+  renderMods();renderReals();renderRaps();
+}
+function renderMods(){
+  document.getElementById('modList').innerHTML=mods.map((m,i)=>`
+    <div class="mc" onclick="openMod(${i})">
+      <div class="mch"><div class="mct">${m.t}</div><div class="mcp">${m.pct}%</div></div>
+      <div class="mcd">${m.d}</div>
+      <div class="mcb"><div class="mcbf" style="width:${m.pct}%"></div></div>
+      ${m.n?`<div style="font-size:.68rem;color:var(--sft);margin-top:5px;font-style:italic;line-height:1.4">${m.n}</div>`:''}
+    </div>`).join('');
+}
+function openMod(i){
+  const m=mods[i];
+  document.getElementById('mModT').innerHTML=m.t+' <button class="mx" onclick="cm(\'mMod\')">✕</button>';
+  document.getElementById('mModI').value=i;
+  document.getElementById('mModR').value=m.pct;
+  document.getElementById('mModRV').textContent=m.pct+'%';
+  document.getElementById('mModN').value=m.n||'';
+  om('mMod');
+}
+function saveMod(){
+  const i=parseInt(document.getElementById('mModI').value);
+  const old=mods[i].pct;
+  mods[i].pct=parseInt(document.getElementById('mModR').value);
+  mods[i].n=document.getElementById('mModN').value;
+  localStorage.setItem('mods',JSON.stringify(mods));cm('mMod');
+  const g=Math.floor(mods[i].pct/10)*5-Math.floor(old/10)*5;
+  if(g>0)toast(g,'Module formation progressé 📚');
+  updateTop();renderStage();
+}
+function renderReals(){
+  const l=document.getElementById('realList');
+  if(!reals.length){l.innerHTML='<div style="color:var(--dim);font-size:.82rem;padding:12px 0">Aucune réalisation. Ajoute la première !</div>';return;}
+  const IMP=['','Mineure','Normale','Importante','Majeure'];
+  const IMPC=['','var(--dim)','var(--blu)','var(--xp)','var(--grn)'];
+  l.innerHTML=reals.map((r,i)=>`
+    <div class="rc">
+      <div class="rd">${r.date} · <span style="color:var(--xp)">+${XP_RI[r.imp]} XP</span></div>
+      <div class="rt">${r.title}</div>
+      ${r.desc?`<div class="rb">${r.desc}</div>`:''}
+      <div class="rtgs"><span class="rtg">${r.cat}</span><span class="rtg" style="color:${IMPC[r.imp]}">${IMP[r.imp]}</span></div>
+      <button class="del" onclick="delReal(${i})">✕</button>
+    </div>`).join('');
+}
+function saveReal(){
+  const t=document.getElementById('rTitle').value.trim();if(!t)return;
+  const r={title:t,desc:document.getElementById('rDesc').value.trim(),cat:document.getElementById('rCat').value,imp:parseInt(document.getElementById('rImp').value),date:new Date().toLocaleDateString('fr-FR')};
+  reals.unshift(r);localStorage.setItem('reals',JSON.stringify(reals));
+  cm('mReal');document.getElementById('rTitle').value='';document.getElementById('rDesc').value='';
+  toast(XP_RI[r.imp],'Réalisation ajoutée 🏢');updateTop();renderStage();
+}
+function delReal(i){if(confirm('Supprimer ?')){reals.splice(i,1);localStorage.setItem('reals',JSON.stringify(reals));renderStage();updateTop();}}
+
+function renderRaps(){
+  const l=document.getElementById('rapList');
+  if(!raps.length){l.innerHTML='<div style="color:var(--dim);font-size:.82rem;padding:12px 0">Aucun rapport enregistré.</div>';return;}
+  const SL={b:'✏️ Brouillon',r:'📝 Rédigé',v:'✅ Validé',n:'🎯 Rendu'};
+  const SC={b:'rst rstb',r:'rst rstr',v:'rst rstv',n:'rst rstn'};
+  l.innerHTML=raps.map((r,i)=>`
+    <div class="rpe${r.s==='v'||r.s==='n'?' ok':''}${r.s==='n'?' gold':''}">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:7px">
+        <div style="flex:1;min-width:0">
+          <div class="rpnum">${r.type} · ${r.date}</div>
+          <div class="rptitle">${r.title}</div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px">
+            <span class="${SC[r.s]}">${SL[r.s]}</span>
+            <span style="font-size:.65rem;color:var(--xp);font-weight:600">+${XP_RS[r.s]} XP</span>
+          </div>
+          <div class="rpprog">
+            <div style="flex:1"><div class="pb"><div class="pbf" style="width:${r.pct||0}%;background:${r.s==='n'?'var(--gold)':r.s==='v'?'var(--grn)':'var(--blu)'}"></div></div></div>
+            <div class="rppct">${r.pct||0}%</div>
+          </div>
+          ${r.content?`<div style="font-size:.73rem;color:var(--sft);margin-top:7px;line-height:1.5">${r.content}</div>`:''}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;flex-shrink:0">
+          <select style="font-size:.68rem;padding:4px 5px;min-width:88px;border-radius:6px" onchange="upRapS(${i},this.value)">
+            <option value="b"${r.s==='b'?' selected':''}>Brouillon</option>
+            <option value="r"${r.s==='r'?' selected':''}>Rédigé</option>
+            <option value="v"${r.s==='v'?' selected':''}>Validé</option>
+            <option value="n"${r.s==='n'?' selected':''}>Rendu</option>
+          </select>
+          <button style="font-size:.68rem;color:var(--ros);cursor:pointer;background:none;border:none" onclick="delRap(${i})">✕ Suppr.</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function saveRap(){
+  const t=document.getElementById('rpTitle').value.trim();if(!t)return;
+  const r={title:t,type:document.getElementById('rpType').value,s:document.getElementById('rpStat').value,pct:parseInt(document.getElementById('rpPct').value)||0,content:document.getElementById('rpContent').value.trim(),date:new Date().toLocaleDateString('fr-FR')};
+  raps.unshift(r);localStorage.setItem('raps',JSON.stringify(raps));
+  cm('mRap');document.getElementById('rpTitle').value='';document.getElementById('rpContent').value='';document.getElementById('rpPct').value=0;document.getElementById('rpPctV').textContent='0%';
+  toast(XP_RS[r.s],'Rapport enregistré 📄');updateTop();renderStage();
+}
+function upRapS(i,ns){const old=raps[i].s;raps[i].s=ns;localStorage.setItem('raps',JSON.stringify(raps));const diff=(XP_RS[ns]||0)-(XP_RS[old]||0);if(diff>0)toast(diff,'Statut rapport mis à jour');updateTop();renderStage();}
+function delRap(i){if(confirm('Supprimer ?')){raps.splice(i,1);localStorage.setItem('raps',JSON.stringify(raps));renderStage();updateTop();}}
+function SST(name,btn){
+  document.querySelectorAll('.spane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.stab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('spane-'+name).classList.add('active');btn.classList.add('active');
+}
+
+// WEEK
+function renderWeek(){
+  const g=document.getElementById('wgrid');g.innerHTML='';
+  const t=new Date(),s=new Date(t);s.setDate(t.getDate()-t.getDay());
+  const CC2={salat:'var(--gold)',quran:'var(--tel)',work:'var(--blu)',cours:'var(--prp)',home:'var(--ros)',self:'var(--grn)',sleep:'#6a7ab1'};
+  for(let i=0;i<7;i++){
+    const d=new Date(s);d.setDate(s.getDate()+i);
+    const isT=d.toDateString()===t.toDateString();
+    const cats=[...new Set(getSched(d).map(x=>x.cat))];
+    const dx=dayXP(d);
+    const dots=cats.map(c=>`<div class="wdot" style="background:${CC2[c]||'#666'}"></div>`).join('');
+    const cell=document.createElement('div');cell.className='wd'+(isT?' today':'');
+    cell.innerHTML=`<div class="wdn">${DSH[d.getDay()]}</div><div class="wdd">${d.getDate()}</div><div class="wdots">${dots}</div><div style="font-size:.57rem;color:var(--xp);margin-top:2px">${dx?dx+' XP':''}</div>`;
+    cell.onclick=()=>{cd=new Date(d);upDH();renderTL();SP('day');};
+    g.appendChild(cell);
+  }
+}
+
+// NOTES
+function saveNote(){notesTxt=document.getElementById('noteA').value;localStorage.setItem('notes',notesTxt);const b=document.querySelector('[onclick="saveNote()"]');b.textContent='Sauvegardé ✓';setTimeout(()=>b.textContent='Sauvegarder',1500);}
+function clearNote(){document.getElementById('noteA').value='';localStorage.removeItem('notes');}
+
+// SETTINGS
+const TGM={'tg-sh':'sh','tg-sp':'sp','tg-sk':'sk','tg-ha':'ha','tg-qm':'qm','tg-qe':'qe','tg-tj':'tj','tg-mn':'mn','tg-if':'if','tg-su':'su'};
+function initToggles(){for(const[tid,sk] of Object.entries(TGM)){const el=document.getElementById(tid);if(el){ST[sk]?el.classList.add('on'):el.classList.remove('on');}}}
+function TG(el){el.classList.toggle('on');}
+function applySet(){for(const[tid,sk] of Object.entries(TGM)){const el=document.getElementById(tid);if(el)ST[sk]=el.classList.contains('on');}localStorage.setItem('ST',JSON.stringify(ST));renderTL();const b=document.querySelector('[onclick="applySet()"]');b.textContent='Appliqué ✓';setTimeout(()=>b.textContent='Appliquer',1400);}
+
+// MODALS
+function om(id){document.getElementById(id).classList.add('open');}
+function cm(id){document.getElementById(id).classList.remove('open');}
+window.addEventListener('click',e=>{if(e.target.classList.contains('overlay'))e.target.classList.remove('open');});
+
+// ══════════════════════════════════════════════════
+//  SLEEP TRACKER
+// ══════════════════════════════════════════════════
+// sleepLog: { 'Mon Mar 08 2026': { start: '23:20', end: '05:40' }, ... }
+let sleepLog = JSON.parse(localStorage.getItem('sleepLog') || '{}');
+const DSH2 = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+
+function timeToMins(t) {
+  const [h, m] = t.split(':').map(Number);
+  return h * 60 + m;
+}
+function minsToH(m) {
+  const h = Math.floor(m / 60), mn = m % 60;
+  return h + 'h' + (mn > 0 ? String(mn).padStart(2,'0') : '');
+}
+function calcSleepDuration(start, end) {
+  let s = timeToMins(start), e = timeToMins(end);
+  if (e <= s) e += 24 * 60; // crossed midnight
+  return e - s; // in minutes
+}
+
+function calcSleep() {
+  const startEl = document.getElementById('sleepStart');
+  const endEl   = document.getElementById('sleepEnd');
+  if (!startEl || !endEl) return;
+  const start = startEl.value, end = endEl.value;
+  if (!start || !end) return;
+
+  const dur = calcSleepDuration(start, end); // minutes
+  const hrs = dur / 60;
+  const TARGET = 7 * 60; // 7h in minutes
+  const pct = Math.min(100, Math.round(dur / TARGET * 100));
+
+  // Save to log for today
+  const key = cd.toDateString();
+  sleepLog[key] = { start, end };
+  localStorage.setItem('sleepLog', JSON.stringify(sleepLog));
+
+  // Color by quality
+  let color, qualLabel, tip, tipColor;
+  if (hrs >= 7) {
+    color = '#5fa878'; qualLabel = '😴 Excellent — Bien reposé';
+    tip = '✅ Super ! Tu as atteint ton objectif de sommeil. Ton corps et ton esprit vont bien récupérer.';
+    tipColor = 'rgba(95,168,120,.12)';
+  } else if (hrs >= 6) {
+    color = '#6a7ab1'; qualLabel = '🙂 Correct — Acceptable';
+    tip = '⚡ Sommeil acceptable mais essaie de te coucher un peu plus tôt ce soir pour viser 7h.';
+    tipColor = 'rgba(106,122,177,.12)';
+  } else if (hrs >= 5) {
+    color = '#c9a84c'; qualLabel = '😐 Léger — Manque de sommeil';
+    tip = '⚠️ Moins de 6h — Tu accumules une dette de sommeil. Profite du week-end pour récupérer.';
+    tipColor = 'rgba(201,168,76,.12)';
+  } else {
+    color = '#a86060'; qualLabel = '😴 Insuffisant — Attention';
+    tip = '🔴 Moins de 5h ! C\'est insuffisant surtout en Ramadan avec le jeûne. Essaie de faire une sieste si possible.';
+    tipColor = 'rgba(168,96,96,.12)';
+  }
+
+  document.getElementById('sleepHours').textContent = minsToH(dur);
+  document.getElementById('sleepHours').style.color = color;
+  document.getElementById('sleepQualityLabel').textContent = qualLabel;
+  document.getElementById('sleepPctLabel').textContent = pct + '%';
+  document.getElementById('sleepPB').style.width = pct + '%';
+  document.getElementById('sleepPB').style.background = color;
+
+  const tipEl = document.getElementById('sleepTip');
+  tipEl.style.display = 'block';
+  tipEl.style.background = tipColor;
+  tipEl.style.color = color;
+  tipEl.textContent = tip;
+
+  renderSleepWeekBars();
+}
+
+function renderSleepWeekBars() {
+  const barsEl = document.getElementById('sleepWeekBars');
+  const daysEl = document.getElementById('sleepWeekDays');
+  if (!barsEl || !daysEl) return;
+
+  const today = new Date();
+  const startOfWeek = new Date(today);
+  startOfWeek.setDate(today.getDate() - today.getDay());
+
+  const entries = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(startOfWeek);
+    d.setDate(startOfWeek.getDate() + i);
+    const key = d.toDateString();
+    const log = sleepLog[key];
+    const mins = log ? calcSleepDuration(log.start, log.end) : null;
+    entries.push({ d, mins, isToday: d.toDateString() === today.toDateString() });
+  }
+
+  const maxMins = 9 * 60;
+  barsEl.innerHTML = entries.map(e => {
+    if (e.mins === null) return `<div style="display:flex;align-items:flex-end;justify-content:center;height:100%"><div style="width:100%;background:var(--brd);border-radius:4px 4px 0 0;height:4px"></div></div>`;
+    const h = Math.round(e.mins / maxMins * 100);
+    const col = e.mins >= 420 ? '#5fa878' : e.mins >= 360 ? '#6a7ab1' : e.mins >= 300 ? '#c9a84c' : '#a86060';
+    const label = minsToH(e.mins);
+    return `<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px">
+      <div style="font-size:.54rem;color:${col}">${label}</div>
+      <div style="width:100%;background:${col};border-radius:4px 4px 0 0;height:${Math.max(6,h)}%;opacity:${e.isToday?1:.7};transition:height .4s ease"></div>
+    </div>`;
+  }).join('');
+
+  daysEl.innerHTML = entries.map(e => {
+    const isT = e.isToday;
+    return `<div style="text-align:center;font-size:.57rem;color:${isT?'var(--gold)':'var(--dim)'};font-weight:${isT?'600':'400'}">${DSH2[e.d.getDay()]}</div>`;
+  }).join('');
+}
+
+function renderScoreSleep() {
+  const today = new Date();
+  const startOfWeek = new Date(today);
+  startOfWeek.setDate(today.getDate() - today.getDay());
+
+  const entries = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(startOfWeek);
+    d.setDate(startOfWeek.getDate() + i);
+    const key = d.toDateString();
+    const log = sleepLog[key];
+    const mins = log ? calcSleepDuration(log.start, log.end) : null;
+    entries.push({ d, mins, isToday: d.toDateString() === today.toDateString() });
+  }
+
+  const valid = entries.filter(e => e.mins !== null);
+  const avg = valid.length ? Math.round(valid.reduce((a,e)=>a+e.mins,0)/valid.length) : null;
+  const best = valid.length ? Math.max(...valid.map(e=>e.mins)) : null;
+  const worst = valid.length ? Math.min(...valid.map(e=>e.mins)) : null;
+  const goodNights = valid.filter(e=>e.mins>=360).length;
+
+  const gridEl = document.getElementById('scoreSleepGrid');
+  if (gridEl) {
+    gridEl.innerHTML = entries.map(e => {
+      const col = e.mins === null ? 'var(--brd)' : e.mins >= 420 ? '#5fa878' : e.mins >= 360 ? '#6a7ab1' : e.mins >= 300 ? '#c9a84c' : '#a86060';
+      const label = e.mins ? minsToH(e.mins) : '—';
+      return `<div style="text-align:center;background:var(--card);border:1px solid ${e.isToday?'var(--gold)':col};border-radius:9px;padding:7px 3px">
+        <div style="font-size:.57rem;color:var(--dim);text-transform:uppercase">${DSH2[e.d.getDay()]}</div>
+        <div style="font-family:'Amiri',serif;font-size:.95rem;color:${col};margin:3px 0">${label}</div>
+        <div style="width:100%;height:3px;background:${col};border-radius:2px;opacity:.5"></div>
+      </div>`;
+    }).join('');
+  }
+
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set('scoreAvgSleep', avg ? minsToH(avg) : '—');
+  set('scoreBestSleep', best ? minsToH(best) : '—');
+  set('scoreWorstSleep', worst ? minsToH(worst) : '—');
+  set('scoreGoodNights', valid.length ? goodNights + '/' + valid.length : '—');
+}
+
+function loadSleepForDay() {
+  const key = cd.toDateString();
+  const log = sleepLog[key];
+  const startEl = document.getElementById('sleepStart');
+  const endEl = document.getElementById('sleepEnd');
+  if (!startEl || !endEl) return;
+  if (log) {
+    startEl.value = log.start;
+    endEl.value = log.end;
+    calcSleep();
+  } else {
+    // reset display
+    startEl.value = '23:20';
+    endEl.value = '05:40';
+    document.getElementById('sleepHours').textContent = '—';
+    document.getElementById('sleepHours').style.color = '#6a7ab1';
+    document.getElementById('sleepQualityLabel').textContent = '—';
+    document.getElementById('sleepPctLabel').textContent = '—';
+    document.getElementById('sleepPB').style.width = '0%';
+    document.getElementById('sleepTip').style.display = 'none';
+    renderSleepWeekBars();
+  }
+}
+
+// PAGE NAV
+const PAGES=['day','score','stage','pray','week','notes','set'];
+function SP(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  const idx=PAGES.indexOf(name);if(idx>=0)document.querySelectorAll('.tab')[idx].classList.add('active');
+  if(name==='pray')renderPrays();
+  if(name==='week')renderWeek();
+  if(name==='score'){renderScore();renderScoreSleep();}
+  if(name==='stage')renderStage();
+  if(name==='notes')document.getElementById('noteA').value=notesTxt;
+  if(name==='set')initToggles();
+  if(name==='day')loadSleepForDay();
+}
+
+// INIT
+upDH();renderTL();updateTop();initToggles();loadSleepForDay();
+</script>
+</body>
+</html>
